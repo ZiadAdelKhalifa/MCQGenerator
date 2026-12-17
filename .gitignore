@@ -1,2 +1,10 @@
-config.py
 .env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+logs/
+.vscode/
+*.egg-info/
+build/
+dist/

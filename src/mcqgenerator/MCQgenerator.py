@@ -15,12 +15,10 @@ from langchain.chains import SequentialChain
 # Load environment variables from the .env file
 load_dotenv()
 
-# Access the environment variables just like you would with os.environ
-key = os.getenv("KEY")
+# Access the OpenAI API key from environment (supports OPENAI_API_KEY or legacy KEY)
+key = os.getenv("OPENAI_API_KEY") or os.getenv("KEY")
 
-print("Value of MY_VARIABLE:", key)
-
-llm = ChatOpenAI(openai_api_key=key,model_name="gpt-3.5-turbo", temperature=0.3)
+llm = ChatOpenAI(openai_api_key=key, model_name="gpt-3.5-turbo", temperature=0.3)
 
 template="""
 Text:{text}
@@ -35,7 +33,7 @@ Ensure to make {number} MCQs
 """
 
 quiz_generation_prompt = PromptTemplate(
-    input_variables=["text", "number", "grade", "tone", "response_json"],
+    input_variables=["text", "number", "subject", "tone", "response_json"],
     template=template)
 
 
